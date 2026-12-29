@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>TBH GAMERS | Official Esports Community</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#090914">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <!-- Google Fonts: Orbitron, Rajdhani & Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#070714',
+                        obsidianCard: '#0f0f24',
+                        neonCyan: '#00f0ff',
+                        neonPink: '#ff1e8e',
+                        neonPurple: '#7b2cbf',
+                        neonViolet: '#a855f7',
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        bengali: ['Hind Siliguri', 'sans-serif'],
+                        signature: ['Caveat', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+        html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+        nav.sticky { top: env(safe-area-inset-top, 0px); }
+        body {
+            background-color: #070714;
+            color: #e2e8f0;
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Futuristic Circuit / Cyber Grid Background */
+        .bg-cyber-circuit {
+            background-image:
+                linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 30, 142, 0.04) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+
+        /* Neon Gradient Text */
+        .text-neon-gradient {
+            background: linear-gradient(90deg, #00f0ff 0%, #a855f7 50%, #ff1e8e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism Esports Card */
+        .cyber-card {
+            background: linear-gradient(145deg, rgba(16, 16, 38, 0.88), rgba(7, 7, 20, 0.94));
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 240, 255, 0.22);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 240, 255, 0.65);
+            box-shadow: 0 12px 35px rgba(0, 240, 255, 0.14), 0 0 20px rgba(255, 30, 142, 0.12);
+        }
+
+        /* Role Specific Glows */
+        .glow-cyan:hover { border-color: #00f0ff; box-shadow: 0 0 24px rgba(0, 240, 255, 0.28); }
+        .glow-purple:hover { border-color: #a855f7; box-shadow: 0 0 24px rgba(168, 85, 247, 0.28); }
+        .glow-pink:hover { border-color: #ff1e8e; box-shadow: 0 0 24px rgba(255, 30, 142, 0.28); }
+        .glow-red:hover { border-color: #ef4444; box-shadow: 0 0 26px rgba(239, 68, 68, 0.3); }
+        .glow-gold:hover { border-color: #f59e0b; box-shadow: 0 0 26px rgba(245, 158, 11, 0.32); }
+
+        /* Official Identity Card Frame */
+        .id-card-shell {
+            background: linear-gradient(160deg, #0d122e 0%, #160a2c 48%, #070919 100%);
+            border: 2px solid rgba(0, 240, 255, 0.55);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 24px rgba(0, 240, 255, 0.14), inset 0 0 28px rgba(123, 44, 191, 0.18);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .id-card-shell:hover {
+            transform: translateY(-6px);
+        }
+        .id-field-box {
+            background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #0f172a;
+            box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.2);
+        }
+        .id-ribbon-member {
+            background: linear-gradient(90deg, #450a0a 0%, #991b1b 50%, #450a0a 100%);
+            border: 1.5px solid #ef4444;
+            box-shadow: 0 0 16px rgba(239, 68, 68, 0.45);
+        }
+        .id-ribbon-creator {
+            background: linear-gradient(90deg, #2e1065 0%, #7e22ce 50%, #2e1065 100%);
+            border: 1.5px solid #c084fc;
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.48);
+        }
+        .id-ribbon-admin {
+            background: linear-gradient(90deg, #451a03 0%, #b45309 50%, #451a03 100%);
+            border: 1.5px solid #fbbf24;
+            box-shadow: 0 0 16px rgba(245, 158, 11, 0.48);
+        }
+
+        /* Neon Gradient Button */
+        .btn-neon {
+            background: linear-gradient(90deg, #00f0ff 0%, #7b2cbf 55%, #ff1e8e 100%);
+            background-size: 200% auto;
+            transition: 0.4s;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.35), 0 0 20px rgba(255, 30, 142, 0.25);
+        }
+        .btn-neon:hover {
+            background-position: right center;
+            box-shadow: 0 0 28px rgba(0, 240, 255, 0.55), 0 0 28px rgba(255, 30, 142, 0.45);
+            transform: scale(1.03);
+        }
+
+        /* Active Directory Tab */
+        .tab-active-cyan {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(123, 44, 191, 0.25));
+            border-color: #00f0ff !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.28);
+        }
+        .tab-active-red {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(127, 29, 29, 0.32));
+            border-color: #ef4444 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.32);
+        }
+        .tab-active-purple {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(123, 44, 191, 0.3));
+            border-color: #a855f7 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+        }
+        .tab-active-gold {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(180, 83, 9, 0.32));
+            border-color: #fbbf24 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.32);
+        }
+        .tab-active-pink {
+            background: linear-gradient(135deg, rgba(255, 30, 142, 0.22), rgba(123, 44, 191, 0.25));
+            border-color: #ff1e8e !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 20px rgba(255, 30, 142, 0.3);
+        }
+
+        /* Pulse Live Dot */
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.25); }
+        }
+        .live-dot {
+            animation: livePulse 1.5s infinite;
+        }
+
+        /* Modal Entrance */
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.92) translateY(14px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalIn 0.28s ease-out forwards;
+        }
+
+        /* Visitor Mode (Read-Only) */
+        body.visitor-mode .manage-control {
+            display: none !important;
+        }
+        
+    </style>
+</head>
+<body class="bg-cyber-circuit antialiased selection:bg-neonPink selection:text-white">
+
+    <!-- Visitor Mode Sticky Banner -->
+    <div id="visitor-banner" class="hidden sticky top-0 z-50 w-full bg-gradient-to-r from-amber-500/20 via-obsidianCard/95 to-neonCyan/20 backdrop-blur-xl border-b border-amber-400/50 px-4 py-2.5 items-center justify-center gap-3 sm:gap-5 text-center shadow-[0_4px_24px_rgba(245,158,11,0.2)]">
+        <div class="flex items-center gap-2 font-rajdhani font-bold text-xs sm:text-sm tracking-wider text-amber-300 uppercase">
+            <i class="fa-solid fa-eye text-amber-400"></i>
+            <span>Visitor Mode Active — Read-Only View</span>
+        </div>
+        <button onclick="toggleVisitorMode(false)" class="px-3.5 py-1 rounded-full bg-amber-400 text-obsidian font-rajdhani font-bold text-xs uppercase tracking-wider hover:bg-amber-300 transition active:scale-95">
+            Exit Visitor Mode
+        </button>
+    </div>
+
+    <!-- Ambient Neon Background Orbs -->
+    <div class="fixed top-[-12%] left-[-10%] w-[45vw] h-[45vw] rounded-full bg-neonCyan/10 blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed top-[35%] right-[-12%] w-[40vw] h-[40vw] rounded-full bg-neonPink/10 blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-12%] left-[25%] w-[40vw] h-[40vw] rounded-full bg-neonPurple/15 blur-[130px] pointer-events-none z-0"></div>
+
+    <!-- 1. STICKY NAVIGATION BAR -->
+    <nav class="sticky top-0 z-40 w-full bg-obsidian/85 backdrop-blur-xl border-b border-neonCyan/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Custom Glowing Shield Badge SVG Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="relative w-12 h-12 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                        <svg viewBox="0 0 100 100" class="w-12 h-12 drop-shadow-[0_0_12px_rgba(0,240,255,0.6)]">
+                            <defs>
+                                <linearGradient id="tbhShieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00f0ff"/>
+                                    <stop offset="50%" stop-color="#7b2cbf"/>
+                                    <stop offset="100%" stop-color="#ff1e8e"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Futuristic Wings -->
+                            <path d="M10 38 L26 30 L22 50 Z" fill="#00f0ff" opacity="0.85"/>
+                            <path d="M90 38 L74 30 L78 50 Z" fill="#ff1e8e" opacity="0.85"/>
+                            <!-- Esports Shield -->
+                            <path d="M50 8 L82 22 L76 64 L50 92 L24 64 L18 22 Z" fill="#0d0d22" stroke="url(#tbhShieldGrad)" stroke-width="5"/>
+                            <text x="50" y="57" text-anchor="middle" fill="#ffffff" font-family="Orbitron, sans-serif" font-weight="900" font-size="22" letter-spacing="-1">TBH</text>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <span class="font-orbitron font-black text-xl sm:text-2xl tracking-wider text-neon-gradient block">TBH GAMERS</span>
+                        <span class="font-rajdhani text-[11px] font-bold tracking-[0.26em] text-neonCyan uppercase block mt-0.5">ESPORTS COMMUNITY</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden lg:flex items-center gap-6 font-rajdhani font-bold text-base tracking-wide uppercase">
+                    <a href="#home" class="text-slate-200 hover:text-neonCyan transition-colors">Home</a>
+                    <button onclick="switchAndScroll('member')" class="text-slate-200 hover:text-red-400 transition-colors uppercase">Members</button>
+                    <button onclick="switchAndScroll('creator')" class="text-slate-200 hover:text-neonViolet transition-colors uppercase">Creators</button>
+                    <button onclick="switchAndScroll('admin')" class="text-slate-200 hover:text-amber-400 transition-colors uppercase">Admins</button>
+                    <a href="#events" class="text-slate-200 hover:text-neonCyan transition-colors">Events</a>
+                    <a href="#tournaments" class="text-slate-200 hover:text-neonPink transition-colors">Tournaments</a>
+                    <a href="#rules" class="text-slate-200 hover:text-neonViolet transition-colors">Rules</a>
+                </div>
+
+                <!-- Header CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openMemberModal('member')" class="manage-control px-4 sm:px-5 py-2.5 rounded-full btn-neon text-white font-rajdhani font-bold text-sm sm:text-base tracking-wider uppercase flex items-center gap-2 active:scale-95">
+                        <i class="fa-solid fa-plus"></i>
+                        <span class="hidden sm:inline">Add ID Card</span>
+                    </button>
+                    <button onclick="toggleVisitorMode()" class="px-3 py-2 rounded-xl border border-amber-400/60 text-amber-300 text-xs font-bold"><span class="visitor-toggle-label">Admin Login</span></button>
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-obsidianCard border border-neonCyan/30 text-neonCyan hover:bg-neonCyan/10 transition">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-obsidianCard/95 border-b border-neonCyan/20 px-4 pt-2 pb-5 space-y-1.5 font-rajdhani font-bold text-lg uppercase">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg text-slate-200 hover:bg-neonCyan/10 hover:text-neonCyan">Home</a>
+            <button onclick="switchAndScroll('member'); toggleMobileMenu();" class="w-full text-left px-4 py-2 rounded-lg text-slate-200 hover:bg-red-500/10 hover:text-red-400">TBH Members</button>
+            <button onclick="switchAndScroll('creator'); toggleMobileMenu();" class="w-full text-left px-4 py-2 rounded-lg text-slate-200 hover:bg-neonViolet/10 hover:text-neonViolet">TBH Creators</button>
+            <button onclick="switchAndScroll('admin'); toggleMobileMenu();" class="w-full text-left px-4 py-2 rounded-lg text-slate-200 hover:bg-amber-500/10 hover:text-amber-400">TBH Admins</button>
+            <a href="#events" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg text-slate-200 hover:bg-neonCyan/10 hover:text-neonCyan">Events & Updates</a>
+            <a href="#tournaments" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg text-slate-200 hover:bg-neonPink/10 hover:text-neonPink">Tournaments</a>
+            <a href="#rules" onclick="toggleMobileMenu()" class="block px-4 py-2 rounded-lg text-slate-200 hover:bg-neonViolet/10 hover:text-neonViolet">Rules</a>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative z-10 pt-12 pb-16 lg:pt-20 lg:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+        
+        <!-- Glowing Live Status Pill -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-obsidianCard/90 border border-neonPink/40 shadow-[0_0_20px_rgba(255,30,142,0.22)] mb-7">
+            <span class="w-2.5 h-2.5 rounded-full bg-neonPink live-dot"></span>
+            <span class="font-rajdhani font-bold text-xs sm:text-sm tracking-wider text-slate-200 uppercase">
+                <span class="text-neonPink">ONLINE:</span> Official Cyberpunk Esports Hub
+            </span>
+        </div>
+
+        <!-- Hero Title -->
+        <h1 class="font-orbitron font-black text-5xl sm:text-6xl lg:text-8xl tracking-tight text-neon-gradient drop-shadow-[0_4px_28px_rgba(0,240,255,0.25)] mb-4">
+            TBH GAMERS
+        </h1>
+        <p class="font-rajdhani font-bold text-sm sm:text-lg lg:text-xl tracking-[0.3em] text-neonCyan uppercase mb-5">
+            DOMINATE • COMPETE • CONQUER
+        </p>
+        <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+            আমাদের অফিসিয়াল গেমিং কমিউনিটি পোর্টাল — এখানে সহজেই <span class="text-red-400 font-semibold">TBH Members</span>, <span class="text-neonViolet font-semibold">TBH Creators</span> এবং <span class="text-amber-400 font-semibold">TBH Admins</span> তালিকা, টুর্নামেন্ট, ইভেন্ট ও রুলস দেখো ।
+        </p>
+
+        <!-- Quick Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+            <button onclick="switchAndScroll('member')" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-obsidianCard border-2 border-neonCyan text-neonCyan font-rajdhani font-bold text-lg tracking-wider uppercase hover:bg-neonCyan hover:text-obsidian shadow-[0_0_20px_rgba(0,240,255,0.25)] transition-all flex items-center justify-center gap-2.5">
+                <i class="fa-solid fa-id-card"></i>
+                ID Cards (আইডি কার্ড)
+            </button>
+            <a href="#tournaments" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-obsidianCard border-2 border-neonPink text-neonPink font-rajdhani font-bold text-lg tracking-wider uppercase hover:bg-neonPink hover:text-white shadow-[0_0_20px_rgba(255,30,142,0.25)] transition-all flex items-center justify-center gap-2.5">
+                <i class="fa-solid fa-trophy"></i>
+                Tournaments
+            </a>
+            <button onclick="openMemberModal('member')" class="manage-control w-full sm:w-auto px-8 py-3.5 rounded-xl btn-neon text-white font-rajdhani font-bold text-lg tracking-wider uppercase flex items-center justify-center gap-2.5">
+                <i class="fa-solid fa-user-plus"></i>
+                + Add ID Card
+            </button>
+        </div>
+
+        <!-- Dynamic Live Stat Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto">
+            <button onclick="switchAndScroll('member')" class="cyber-card rounded-2xl p-5 sm:p-6 glow-red text-center">
+                <div id="stat-members" class="font-orbitron font-black text-3xl sm:text-4xl text-red-400 mb-1">0</div>
+                <div class="text-slate-400 text-xs sm:text-sm font-medium">TBH Members (মেম্বার)</div>
+            </button>
+            <button onclick="switchAndScroll('creator')" class="cyber-card rounded-2xl p-5 sm:p-6 glow-purple text-center">
+                <div id="stat-creators" class="font-orbitron font-black text-3xl sm:text-4xl text-neonViolet mb-1">0</div>
+                <div class="text-slate-400 text-xs sm:text-sm font-medium">TBH Creators (ক্রিয়েটর)</div>
+            </button>
+            <button onclick="switchAndScroll('admin')" class="cyber-card rounded-2xl p-5 sm:p-6 glow-gold text-center">
+                <div id="stat-admins" class="font-orbitron font-black text-3xl sm:text-4xl text-amber-400 mb-1">0</div>
+                <div class="text-slate-400 text-xs sm:text-sm font-medium">TBH Admins (এডমিন)</div>
+            </button>
+            <a href="#tournaments" class="cyber-card rounded-2xl p-5 sm:p-6 glow-cyan text-center block">
+                <div id="stat-tournaments" class="font-orbitron font-black text-3xl sm:text-4xl text-white mb-1">00</div>
+                <div class="text-slate-400 text-xs sm:text-sm font-medium">Tournaments (টুর্নামেন্ট)</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. INTERACTIVE DIRECTORY: TBH MEMBER, TBH CREATOR & TBH ADMIN -->
+    <section id="directory" class="relative z-10 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        
+        <!-- Section Header with Prominent + Button -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="font-rajdhani font-bold tracking-[0.25em] text-neonCyan uppercase text-sm">Official Identity Cards</span>
+                <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white mt-2">
+                    TBH <span class="text-neon-gradient">ROSTER & ROLES</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">
+                    নিচের ট্যাবে ক্লিক করে মেম্বার, ক্রিয়েটর ও এডমিনদের পরিচয় দেখে নাও।
+                </p>
+            </div>
+
+            <!-- Prominent + Icon Button -->
+            <button onclick="openMemberModal(currentTab)" class="manage-control inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl btn-neon text-white font-rajdhani font-bold text-base uppercase tracking-wider shadow-lg self-start md:self-auto active:scale-95">
+                <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-plus text-sm"></i>
+                </span>
+                <span>Add ID Card (নতুন যুক্ত করো)</span>
+            </button>
+        </div>
+
+        <!-- Clickable Directory Tabs (TBH Member / TBH Creator / TBH Admin) -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 mb-10">
+            <button id="tab-member" onclick="setActiveTab('member')" class="tab-btn tab-active-red rounded-2xl p-4 sm:p-5 border border-slate-700 bg-obsidianCard/80 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 transition-all hover:border-red-500">
+                <i class="fa-solid fa-users text-red-400 text-xl sm:text-2xl"></i>
+                <div class="text-center sm:text-left">
+                    <div class="font-orbitron font-bold text-xs sm:text-lg text-white">TBH MEMBER</div>
+                    <div class="text-[11px] sm:text-xs text-slate-300">মেম্বার তালিকা</div>
+                </div>
+            </button>
+
+            <button id="tab-creator" onclick="setActiveTab('creator')" class="tab-btn rounded-2xl p-4 sm:p-5 border border-slate-700 bg-obsidianCard/80 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 transition-all hover:border-neonViolet">
+                <i class="fa-solid fa-pen-nib text-neonViolet text-xl sm:text-2xl"></i>
+                <div class="text-center sm:text-left">
+                    <div class="font-orbitron font-bold text-xs sm:text-lg text-white">TBH CREATOR</div>
+                    <div class="text-[11px] sm:text-xs text-slate-300">ক্রিয়েটর প্যানেল</div>
+                </div>
+            </button>
+
+            <button id="tab-admin" onclick="setActiveTab('admin')" class="tab-btn rounded-2xl p-4 sm:p-5 border border-slate-700 bg-obsidianCard/80 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 transition-all hover:border-amber-400">
+                <i class="fa-solid fa-crown text-amber-400 text-xl sm:text-2xl"></i>
+                <div class="text-center sm:text-left">
+                    <div class="font-orbitron font-bold text-xs sm:text-lg text-white">TBH ADMIN</div>
+                    <div class="text-[11px] sm:text-xs text-slate-300">এডমিন প্যানেল</div>
+                </div>
+            </button>
+        </div>
+
+        <!-- Dynamic Roster Grid -->
+        <div id="roster-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
+            <!-- Populated by JavaScript from localStorage -->
+        </div>
+    </section>
+
+    <!-- 4. EVENTS & UPCOMING UPDATES SECTION -->
+    <section id="events" class="relative z-10 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+                <span class="font-rajdhani font-bold tracking-[0.25em] text-neonViolet uppercase text-sm">Upcoming Updates</span>
+                <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white mt-2">
+                    EVENTS & <span class="text-neon-gradient">UPDATES</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">
+                    কমিউনিটির আসন্ন ইভেন্ট ও আপডেটগুলো এখানে পোস্ট ও সংরক্ষণ করতে পারবে।
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 self-start md:self-auto">
+                <button onclick="openEventModal()" class="manage-control inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-obsidianCard border border-neonViolet/60 text-neonViolet font-rajdhani font-bold uppercase tracking-wider hover:bg-neonViolet hover:text-white transition-all">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>+ Add Update / Event</span>
+                </button>
+                <button id="visitor-toggle-btn" onclick="toggleVisitorMode()" class="visitor-toggle-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-obsidianCard border border-amber-400/60 text-amber-300 font-rajdhani font-bold uppercase tracking-wider hover:bg-amber-400 hover:text-obsidian transition-all active:scale-95">
+                    <i class="fa-solid fa-eye"></i>
+                    <span id="visitor-toggle-label" class="visitor-toggle-label">Visitor Mode</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JavaScript from localStorage -->
+        </div>
+    </section>
+
+    <!-- 5. TOURNAMENTS SECTION -->
+    <section id="tournaments" class="relative z-10 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+                <span class="font-rajdhani font-bold tracking-[0.25em] text-neonPink uppercase text-sm">Competitive Arena</span>
+                <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white mt-2">
+                    TBH <span class="text-neon-gradient">TOURNAMENTS</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">
+                    তোমার কমিউনিটির নতুন টুর্নামেন্ট যুক্ত ও ম্যানেজ করো।
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 self-start md:self-auto">
+                <button onclick="openTournamentModal()" class="manage-control inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-obsidianCard border border-neonPink/60 text-neonPink font-rajdhani font-bold uppercase tracking-wider hover:bg-neonPink hover:text-white transition-all active:scale-95">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>+ Add Tournament</span>
+                </button>
+                <button onclick="toggleVisitorMode()" class="visitor-toggle-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-obsidianCard border border-amber-400/60 text-amber-300 font-rajdhani font-bold uppercase tracking-wider hover:bg-amber-400 hover:text-obsidian transition-all active:scale-95">
+                    <i class="fa-solid fa-eye"></i>
+                    <span class="visitor-toggle-label">Visitor Mode</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="tournaments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JavaScript from localStorage -->
+        </div>
+    </section>
+    <!-- MODAL 1: ADD NEW OFFICIAL IDENTITY CARD -->
+    <div id="member-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="modal-animate relative w-full max-w-xl cyber-card rounded-3xl p-6 sm:p-7 border border-neonCyan/50 my-auto max-h-[92vh] overflow-y-auto">
+            <button onclick="closeMemberModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-obsidian border border-slate-700 text-slate-400 hover:text-white hover:border-neonPink transition flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-5">
+                <span class="font-rajdhani font-bold text-xs tracking-[0.22em] text-neonCyan uppercase">Official Identity Card</span>
+                <h3 class="font-orbitron font-bold text-2xl text-white mt-1">নতুন আইডি কার্ড যুক্ত করো</h3>
+            </div>
+
+            <form onsubmit="handleAddMember(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Role -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Card Type / Role (ক্যাটাগরি)</label>
+                        <select id="input-role" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonCyan transition">
+                            <option value="member">TBH MEMBER</option>
+                            <option value="creator">TBH CREATOR</option>
+                            <option value="admin">TBH ADMIN</option>
+                        </select>
+                    </div>
+
+                    <!-- ID Number -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">ID Number (আইডি নম্বর)</label>
+                        <input id="input-uid" type="text" required placeholder="যেমন: TBH-2026-001" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonCyan transition">
+                    </div>
+                </div>
+
+                <!-- Photo Upload with Preview -->
+                <div class="flex items-center gap-4 p-3 rounded-2xl bg-obsidian/90 border border-slate-700/80">
+                    <div id="photo-preview-box" class="w-16 h-16 rounded-xl bg-slate-200 border-2 border-neonCyan/50 flex flex-col items-center justify-center text-slate-600 overflow-hidden shrink-0">
+                        <i class="fa-solid fa-camera text-lg"></i>
+                        <span class="text-[8px] font-bold uppercase">Photo</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Upload Photo (ছবি আপলোড - Optional)</label>
+                        <input id="input-photo" type="file" accept="image/*" onchange="handlePhotoPreview(event)" class="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-neonCyan/20 file:text-neonCyan hover:file:bg-neonCyan/30 cursor-pointer">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Name -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Name (নাম)</label>
+                        <input id="input-name" type="text" required placeholder="যেমন: TBH Shadow" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonCyan transition">
+                    </div>
+
+                    <!-- Designation / Role -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Designation / Role (পদবী)</label>
+                        <input id="input-designation" type="text" required placeholder="যেমন: Rusher / IGL / Editor" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonCyan transition">
+                    </div>
+                </div>
+
+                <!-- Department -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Department (বিভাগ)</label>
+                    <input id="input-department" type="text" required placeholder="যেমন: Esports / Content Creation / Management" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonCyan transition">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Date of Birth -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Date of Birth (জন্ম তারিখ)</label>
+                        <input id="input-dob" type="text" required placeholder="যেমন: 15 Aug 2005" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonCyan transition">
+                    </div>
+
+                    <!-- Blood Group -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Blood Group (রক্তের গ্রুপ)</label>
+                        <select id="input-blood" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonCyan transition">
+                            <option value="O+">O+</option>
+                            <option value="A+">A+</option>
+                            <option value="B+">B+</option>
+                            <option value="AB+">AB+</option>
+                            <option value="O-">O-</option>
+                            <option value="A-">A-</option>
+                            <option value="B-">B-</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Location (ঠিকানা / শহর)</label>
+                    <input id="input-location" type="text" required placeholder="যেমন: Sylhet, Bangladesh" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonCyan transition">
+                </div>
+
+                <!-- Signatures -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Holder Signature (নিজের স্বাক্ষর)</label>
+                        <input id="input-holder-sig" type="text" placeholder="যেমন: Shadow" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonCyan transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Authorized Signature (কর্তৃপক্ষের স্বাক্ষর)</label>
+                        <input id="input-auth-sig" type="text" placeholder="যেমন: TBH Admin" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonCyan transition">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full mt-2 py-3.5 rounded-xl btn-neon text-white font-rajdhani font-bold text-base uppercase tracking-wider">
+                    Generate & Save ID Card (সেভ করো)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ADD UPCOMING EVENT / UPDATE -->
+    <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="modal-animate relative w-full max-w-md cyber-card rounded-3xl p-6 sm:p-8 border border-neonViolet/60">
+            <button onclick="closeEventModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-obsidian border border-slate-700 text-slate-400 hover:text-white hover:border-neonPink transition flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <span class="font-rajdhani font-bold text-xs tracking-[0.22em] text-neonViolet uppercase">Upcoming Notice</span>
+                <h3 class="font-orbitron font-bold text-2xl text-white mt-1">নতুন আপডেট বা ইভেন্ট</h3>
+            </div>
+
+            <form onsubmit="handleAddEvent(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Title (শিরোনাম)</label>
+                    <input id="event-title" type="text" required placeholder="যেমন: Friday Night Custom Room" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonViolet transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Date / Time (তারিখ ও সময়)</label>
+                    <input id="event-date" type="text" required placeholder="যেমন: এই শুক্রবার, রাত ৯:০০" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonViolet transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Details (বিস্তারিত)</label>
+                    <textarea id="event-desc" rows="3" required placeholder="ইভেন্ট বা আপডেটের সংক্ষিপ্ত বিবরণ লেখো..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonViolet transition"></textarea>
+                </div>
+
+                <button type="submit" class="w-full mt-2 py-3.5 rounded-xl bg-gradient-to-r from-neonViolet to-neonPink text-white font-rajdhani font-bold text-base uppercase tracking-wider shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:scale-[1.02] transition-all">
+                    Post Update (আপডেট প্রকাশ করো)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: ADD NEW TOURNAMENT -->
+    <div id="tournament-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="modal-animate relative w-full max-w-md cyber-card rounded-3xl p-6 sm:p-8 border border-neonPink/60 my-auto max-h-[92vh] overflow-y-auto">
+            <button onclick="closeTournamentModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-obsidian border border-slate-700 text-slate-400 hover:text-white hover:border-neonPink transition flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <span class="font-rajdhani font-bold text-xs tracking-[0.22em] text-neonPink uppercase">Competitive Arena</span>
+                <h3 class="font-orbitron font-bold text-2xl text-white mt-1">নতুন টুর্নামেন্ট যুক্ত করো</h3>
+            </div>
+
+            <form onsubmit="handleAddTournament(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tournament Title (শিরোনাম)</label>
+                    <input id="tourney-title" type="text" required placeholder="যেমন: 4v4 Clash Squad Showdown" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonPink transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Status Badge (স্ট্যাটাস)</label>
+                    <select id="tourney-status" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonPink transition">
+                        <option value="Registration Open">Registration Open</option>
+                        <option value="Upcoming">Upcoming</option>
+                        <option value="Live Now">Live Now</option>
+                        <option value="Monthly Event">Monthly Event</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Description (বিস্তারিত)</label>
+                    <textarea id="tourney-desc" rows="2" required placeholder="টুর্নামেন্টের নিয়ম বা বিবরণ লেখো..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonPink transition"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Date & Time (তারিখ ও সময়)</label>
+                        <input id="tourney-date" type="text" required placeholder="যেমন: শুক্রবার, রাত ৯:৩০" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonPink transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Entry Fee (এন্ট্রি ফি)</label>
+                        <input id="tourney-fee" type="text" required placeholder="যেমন: Free / Squad Only" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonPink transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Prize / Title (প্রাইজ বা টাইটেল)</label>
+                    <input id="tourney-prize" type="text" required placeholder="যেমন: Champion Badge" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-neonPink transition">
+                </div>
+
+                <button type="submit" class="w-full mt-2 py-3.5 rounded-xl bg-gradient-to-r from-neonPink to-neonPurple text-white font-rajdhani font-bold text-base uppercase tracking-wider shadow-[0_0_20px_rgba(255,30,142,0.4)] hover:scale-[1.02] transition-all">
+                    Save Tournament (সেভ করো)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="lock-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+        <form id="login-form" onsubmit="handleLogin(event)" class="w-full max-w-sm cyber-card rounded-3xl p-6 space-y-4">
+            <h3 id="lock-title" class="font-bold text-xl text-white text-center">পাসওয়ার্ড দিন</h3>
+            <input id="lock-input" type="password" required minlength="6" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-slate-700 text-white">
+            <button type="submit" class="w-full py-3 rounded-xl btn-neon text-white font-bold">Unlock</button>
+            <button type="button" onclick="resetPassword()" class="w-full py-2 text-neonCyan text-sm">পাসওয়ার্ড ভুলে গেছেন?</button>
+            <button type="button" onclick="closeLock()" class="w-full py-2 text-slate-400">বাতিল</button>
+        </form>
+    </div>
+    <div id="toast" role="status" class="hidden fixed left-4 right-4 bottom-6 z-[60] mx-auto max-w-md rounded-xl bg-amber-300 text-slate-900 text-sm font-semibold text-center px-4 py-3"></div>
+
+    <!-- JAVASCRIPT: LOCALSTORAGE DATA & INTERACTIVE UI -->
+    <script>
+        const ROSTER_STORAGE_KEY = 'tbh_gamers_roster_v3';
+        const EVENTS_STORAGE_KEY = 'tbh_gamers_events_v1';
+        const TOURNAMENTS_STORAGE_KEY = 'tbh_gamers_tournaments_v1';
+
+        const defaultRoster = [];
+        const defaultTournaments = [];
+
+        const defaultEvents = [
+            {
+                id: 'e1',
+                title: 'Weekly 4v4 Custom Room',
+                date: 'প্রতি শুক্রবার, রাত ৯:৩০',
+                desc: 'সকল মেম্বারদের জন্য আনলিমিটেড কাস্টম রুম। রুম আইডি ও পাসওয়ার্ড আমাদের গ্রুপে জানিয়ে দেওয়া হবে।'
+            },
+            {
+                id: 'e2',
+                title: 'New Season Squad Push',
+                date: 'চলমান আপডেট',
+                desc: 'নতুন র‍্যাঙ্ক সিজনে স্কোয়াড নিয়ে হিরোয়িক ও মাস্টার পুশ চলছে। যোগ দিতে এডমিনের সাথে যোগাযোগ করো!'
+            },
+            {
+                id: 'e3',
+                title: 'TBH Recruitment Drive',
+                date: 'চলছে (Open Now)',
+                desc: 'নতুন স্কিলফুল ও বন্ধুত্বপূর্ণ প্লেয়ারদের জন্য স্কোয়াডের দরজা খোলা। যুক্ত হতে এডমিনের সাথে যোগাযোগ করো।'
+            }
+        ];
+
+        let rosterData = [], publicRoster = [], privateData = {}, eventsData = [], tournamentsData = [];
+        let currentTab = 'member';
+        let uploadedPhotoDataUrl = '';
+        let db = null, auth = null, stopPrivate = null;
+
+        function toast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.classList.remove('hidden');
+            clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.add('hidden'), 4000);
+        }
+        function mergeRoster() {
+            rosterData = publicRoster.map(p => ({ ...p, ...(isVisitorMode
+                ? { dob: 'গোপন', bloodGroup: '—', location: 'গোপন' }
+                : (privateData[p.id] || {})) }));
+            renderRoster();
+        }
+        function watch(name, cb) {
+            db.collection(name).onSnapshot(
+                q => cb(q.docs.map(d => ({ ...d.data(), id: d.id }))),
+                () => toast('ডেটা লোড করা যায়নি। পেজটি আবার খুলুন।'));
+        }
+        const newestFirst = list => list.sort((a, b) => (b.created || 0) - (a.created || 0));
+        const firebaseConfig = {
+            apiKey: "AIzaSyB0ws10ELjaM524P1PzBE_ocQ_upGS8cWM",
+            authDomain: "tbh-gamers.firebaseapp.com",
+            projectId: "tbh-gamers",
+            storageBucket: "tbh-gamers.firebasestorage.app",
+            messagingSenderId: "1070310614597",
+            appId: "1:1070310614597:web:1cc59e21d1907224b7a52c"
+        };
+        const ADMIN_EMAIL = 'tbhgamersgroup@gmail.com';
+
+        function initData() {
+            try {
+                firebase.initializeApp(firebaseConfig);
+                auth = firebase.auth();
+                db = firebase.firestore();
+            } catch (e) { toast('সংযোগ করা যায়নি। ইন্টারনেট দেখে পেজটি আবার খুলুন।'); return; }
+            watch('members', list => { publicRoster = list.sort((a, b) => (a.created || 0) - (b.created || 0)); mergeRoster(); });
+            watch('events', list => { eventsData = newestFirst(list); renderEvents(); });
+            watch('tournaments', list => { tournamentsData = newestFirst(list); renderTournaments(); });
+            auth.onAuthStateChanged(user => {
+                const isAdmin = !!user && user.email === ADMIN_EMAIL;
+                isVisitorMode = !isAdmin;
+                if (stopPrivate) { stopPrivate(); stopPrivate = null; }
+                privateData = {};
+                if (isAdmin) {
+                    stopPrivate = db.collection('private').onSnapshot(q => {
+                        privateData = Object.fromEntries(q.docs.map(d => [d.id, d.data()]));
+                        mergeRoster();
+                    }, () => toast('গোপন তথ্য লোড করা যায়নি। Rules ঠিক আছে কি না দেখুন।'));
+                } else {
+                    closeMemberModal(); closeEventModal(); closeTournamentModal();
+                }
+                applyVisitorMode();
+            });
+        }
+        async function write(job) {
+            try { await job(); return true; }
+            catch (e) { toast('সেভ বা মুছা যায়নি। অনুমতি ও ইন্টারনেট দেখুন।'); return false; }
+        }
+
+        function updateCounters() {
+            document.getElementById('stat-members').textContent = rosterData.filter(p => p.role === 'member').length;
+            document.getElementById('stat-creators').textContent = rosterData.filter(p => p.role === 'creator').length;
+            document.getElementById('stat-admins').textContent = rosterData.filter(p => p.role === 'admin').length;
+            const tourneyCount = tournamentsData.length;
+            document.getElementById('stat-tournaments').textContent = String(tourneyCount).padStart(2, '0');
+        }
+
+        function getInitials(name) {
+            return name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'TB';
+        }
+
+        function setActiveTab(role) {
+            currentTab = role;
+
+            // Reset tab styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active-red', 'tab-active-purple', 'tab-active-gold', 'tab-active-cyan', 'tab-active-pink');
+            });
+
+            if (role === 'member') {
+                document.getElementById('tab-member').classList.add('tab-active-red');
+            } else if (role === 'creator') {
+                document.getElementById('tab-creator').classList.add('tab-active-purple');
+            } else {
+                document.getElementById('tab-admin').classList.add('tab-active-gold');
+            }
+
+            renderRoster();
+        }
+
+        function switchAndScroll(role) {
+            setActiveTab(role);
+            document.getElementById('directory').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderRoster() {
+            const grid = document.getElementById('roster-grid');
+            const filtered = rosterData.filter(person => person.role === currentTab);
+
+            const roleConfig = {
+                member: {
+                    label: 'TBH MEMBER',
+                    shortLabel: 'TBH Member',
+                    ribbonClass: 'id-ribbon-member',
+                    icon: 'fa-users',
+                    iconColor: 'text-red-400',
+                    glow: 'glow-red',
+                    accentBorder: 'border-red-500/40',
+                    accentText: 'text-red-400',
+                    accentBg: 'bg-red-500/10'
+                },
+                creator: {
+                    label: 'TBH CREATOR',
+                    shortLabel: 'TBH Creator',
+                    ribbonClass: 'id-ribbon-creator',
+                    icon: 'fa-pen-nib',
+                    iconColor: 'text-purple-300',
+                    glow: 'glow-purple',
+                    accentBorder: 'border-purple-400/40',
+                    accentText: 'text-neonViolet',
+                    accentBg: 'bg-purple-500/10'
+                },
+                admin: {
+                    label: 'TBH ADMIN',
+                    shortLabel: 'TBH Admin',
+                    ribbonClass: 'id-ribbon-admin',
+                    icon: 'fa-crown',
+                    iconColor: 'text-amber-300',
+                    glow: 'glow-gold',
+                    accentBorder: 'border-amber-400/40',
+                    accentText: 'text-amber-400',
+                    accentBg: 'bg-amber-500/10'
+                }
+            }[currentTab];
+
+            let html = filtered.map(person => `
+                <article class="id-card-shell ${roleConfig.glow} rounded-[26px] p-4 relative overflow-hidden flex flex-col justify-between group">
+                    <!-- Decorative Top Glow Strip -->
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-neonCyan via-neonPurple to-neonPink"></div>
+
+                    <!-- Delete Button -->
+                    <button onclick="deleteMember('${person.id}')" title="Remove ID Card" class="manage-control absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-obsidian/90 border border-slate-700 text-slate-400 hover:text-neonPink hover:border-neonPink opacity-85 sm:opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+
+                    <div>
+                        <!-- Header: TBH GAMERS + Official Identity Card -->
+                        <div class="text-center pt-1 pb-2.5">
+                            <div class="flex items-center justify-center gap-1.5 mb-0.5">
+                                <i class="fa-solid fa-crown text-amber-400 text-xs"></i>
+                                <span class="font-orbitron font-black text-xl tracking-wider text-neon-gradient leading-none">TBH GAMERS</span>
+                            </div>
+                            <div class="flex items-center justify-center gap-2 text-[10px] font-rajdhani font-bold tracking-[0.22em] text-white uppercase">
+                                <span class="text-neonCyan">//</span>
+                                <span>OFFICIAL IDENTITY CARD</span>
+                                <span class="text-neonPink">///</span>
+                            </div>
+                        </div>
+
+                        <!-- Role Banner Ribbon -->
+                        <div class="${roleConfig.ribbonClass} rounded-xl py-1.5 px-3 mb-3.5 flex items-center justify-center gap-2.5">
+                            <i class="fa-solid ${roleConfig.icon} ${roleConfig.iconColor} text-sm"></i>
+                            <span class="font-orbitron font-extrabold text-sm tracking-[0.14em] text-white">${roleConfig.label}</span>
+                        </div>
+
+                        <!-- Upper Grid: Photo + Name / ID / Designation -->
+                        <div class="grid grid-cols-12 gap-3 mb-3">
+                            <!-- Left Photo Frame -->
+                            <div class="col-span-5">
+                                <div class="w-full h-36 rounded-2xl bg-slate-200 border-2 border-neonCyan/70 shadow-[0_0_12px_rgba(0,240,255,0.28)] overflow-hidden flex flex-col items-center justify-center text-slate-500">
+                                    ${String(person.photo || '').startsWith('data:image/')
+                                        ? `<img src="${escapeHtml(person.photo).replace(/"/g, '&quot;')}" alt="${escapeHtml(person.name)}" class="w-full h-full object-cover">`
+                                        : `<i class="fa-solid fa-camera text-3xl mb-1 opacity-70"></i>
+                                           <span class="text-[10px] font-orbitron font-bold tracking-wider text-slate-600 text-center leading-tight">PHOTO<br>HERE</span>`
+                                    }
+                                </div>
+                            </div>
+
+                            <!-- Right Primary Fields -->
+                            <div class="col-span-7 flex flex-col justify-between gap-2">
+                                <div>
+                                    <div class="text-[9px] font-rajdhani font-bold tracking-wider text-neonCyan uppercase mb-0.5 flex items-center gap-1">
+                                        <i class="fa-solid fa-user text-[8px]"></i> NAME:
+                                    </div>
+                                    <div class="id-field-box rounded-lg px-2.5 py-1 text-xs font-bold truncate">${escapeHtml(person.name)}</div>
+                                </div>
+
+                                <div>
+                                    <div class="text-[9px] font-rajdhani font-bold tracking-wider text-neonCyan uppercase mb-0.5 flex items-center gap-1">
+                                        <i class="fa-solid fa-id-card text-[8px]"></i> ID NUMBER:
+                                    </div>
+                                    <div class="id-field-box rounded-lg px-2.5 py-1 text-xs font-mono font-bold truncate">${escapeHtml(person.uid)}</div>
+                                </div>
+
+                                <div>
+                                    <div class="text-[9px] font-rajdhani font-bold tracking-wider text-neonCyan uppercase mb-0.5 flex items-center gap-1">
+                                        <i class="fa-solid fa-briefcase text-[8px]"></i> DESIGNATION / ROLE:
+                                    </div>
+                                    <div class="id-field-box rounded-lg px-2.5 py-1 text-xs font-bold truncate">${escapeHtml(person.designation || person.note || 'Squad Member')}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Middle Fields -->
+                        <div class="space-y-2.5 mb-3.5">
+                            <div>
+                                <div class="text-[9px] font-rajdhani font-bold tracking-wider text-slate-200 uppercase mb-0.5 flex items-center gap-1">
+                                    <i class="fa-solid fa-building text-neonCyan text-[8px]"></i> DEPARTMENT:
+                                </div>
+                                <div class="id-field-box rounded-lg px-2.5 py-1 text-xs font-bold truncate">${escapeHtml(person.department || 'TBH Esports')}</div>
+                            </div>
+
+                            <div class="grid grid-cols-12 gap-2.5">
+                                <div class="col-span-7">
+                                    <div class="text-[9px] font-rajdhani font-bold tracking-wider text-slate-200 uppercase mb-0.5 flex items-center gap-1">
+                                        <i class="fa-solid fa-calendar-days text-neonCyan text-[8px]"></i> DATE OF BIRTH:
+                                    </div>
+                                    <div class="id-field-box rounded-lg px-2.5 py-1 text-xs font-bold truncate">${escapeHtml(person.dob || '—')}</div>
+                                </div>
+                                <div class="col-span-5">
+                                    <div class="text-[9px] font-rajdhani font-bold tracking-wider text-slate-200 uppercase mb-0.5 flex items-center gap-1">
+                                        <i class="fa-solid fa-droplet text-rose-400 text-[8px]"></i> BLOOD GROUP:
+                                    </div>
+                                    <div class="id-field-box rounded-lg px-2.5 py-1 text-xs font-bold text-center text-rose-700 truncate">${escapeHtml(person.bloodGroup || '—')}</div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="text-[9px] font-rajdhani font-bold tracking-wider text-slate-200 uppercase mb-0.5 flex items-center gap-1">
+                                    <i class="fa-solid fa-location-dot text-neonPink text-[8px]"></i> LOCATION:
+                                </div>
+                                <div class="id-field-box rounded-lg px-2.5 py-1 text-xs font-bold truncate">${escapeHtml(person.location || 'Bangladesh')}</div>
+                            </div>
+                        </div>
+
+                        <!-- Signatures Row -->
+                        <div class="grid grid-cols-2 gap-3 mb-3">
+                            <div class="bg-slate-100 rounded-xl px-2 pt-2 pb-1.5 text-center border border-slate-300">
+                                <div class="font-signature text-xl leading-none text-slate-900 min-h-[24px] truncate">${escapeHtml(person.holderSig || person.name)}</div>
+                                <div class="border-t border-slate-500 mt-1 pt-0.5 text-[8px] font-rajdhani font-bold tracking-wider text-slate-700 uppercase">HOLDER SIGNATURE</div>
+                            </div>
+                            <div class="bg-slate-100 rounded-xl px-2 pt-2 pb-1.5 text-center border border-slate-300">
+                                <div class="font-signature text-xl leading-none text-slate-900 min-h-[24px] truncate">${escapeHtml(person.authSig || 'TBH Admin')}</div>
+                                <div class="border-t border-slate-500 mt-1 pt-0.5 text-[8px] font-rajdhani font-bold tracking-wider text-slate-700 uppercase">AUTHORIZED SIGNATURE</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="flex items-center justify-center gap-2 bg-obsidian/90 border border-neonCyan/40 rounded-xl py-1.5 px-3">
+                        <i class="fa-solid fa-gamepad text-neonCyan text-xs"></i>
+                        <span class="font-rajdhani font-bold text-xs tracking-widest text-white uppercase">TBH GAMERS</span>
+                    </div>
+                </article>
+            `).join('');
+
+            // Prominent + Add New Card Slot inside the grid
+            html += `
+                <button onclick="openMemberModal('${currentTab}')" class="manage-control cyber-card rounded-[26px] p-6 border-2 border-dashed ${roleConfig.accentBorder} hover:${roleConfig.accentBg} flex flex-col items-center justify-center gap-3 min-h-[340px] group transition-all">
+                    <div class="w-16 h-16 rounded-full ${roleConfig.accentBg} border ${roleConfig.accentBorder} flex items-center justify-center ${roleConfig.accentText} text-3xl group-hover:scale-110 group-hover:rotate-90 transition-all duration-300">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-orbitron font-bold text-lg text-white">Add ${roleConfig.shortLabel}</div>
+                        <div class="text-xs text-slate-400 mt-1">নতুন ${roleConfig.shortLabel} আইডি কার্ড যুক্ত করো</div>
+                    </div>
+                </button>
+            `;
+
+            grid.innerHTML = html;
+            updateCounters();
+        }
+
+        function renderEvents() {
+            const grid = document.getElementById('events-grid');
+            grid.innerHTML = eventsData.map(ev => `
+                <div class="cyber-card rounded-2xl p-6 glow-purple flex flex-col justify-between relative group border-l-4 border-l-neonViolet">
+                    <button onclick="deleteEvent('${ev.id}')" title="Delete Update" aria-label="Delete Event" class="manage-control absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-lg bg-obsidian border border-slate-700 text-rose-400 hover:bg-neonPink/20 hover:text-neonPink hover:border-neonPink transition flex items-center justify-center text-xs shadow-md">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-rajdhani font-bold text-neonCyan uppercase tracking-wider mb-3 pr-8">
+                            <i class="fa-regular fa-calendar-check"></i> ${escapeHtml(ev.date)}
+                        </div>
+                        <h3 class="font-orbitron font-bold text-lg text-white mb-2 pr-8">${escapeHtml(ev.title)}</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">${escapeHtml(ev.desc)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTournaments() {
+            const grid = document.getElementById('tournaments-grid');
+
+            let html = tournamentsData.map(t => `
+                <div class="cyber-card rounded-3xl p-6 sm:p-7 glow-pink flex flex-col justify-between border-t-4 border-t-neonPink relative">
+                    <button onclick="deleteTournament('${t.id}')" title="Delete Tournament" aria-label="Delete Tournament" class="manage-control absolute top-4 right-4 z-10 w-8 h-8 rounded-lg bg-obsidian border border-slate-700 text-rose-400 hover:bg-neonPink/20 hover:text-neonPink hover:border-neonPink transition flex items-center justify-center text-xs shadow-md">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                    <div>
+                        <div class="flex items-center justify-between mb-4 pr-10">
+                            <span class="px-3 py-1 rounded-full bg-neonPink/15 text-neonPink border border-neonPink/40 font-rajdhani font-bold text-xs uppercase tracking-wider">
+                                ${escapeHtml(t.status)}
+                            </span>
+                            <i class="fa-solid fa-trophy text-neonPink text-xl"></i>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-xl text-white mb-2 pr-6">${escapeHtml(t.title)}</h3>
+                        <p class="text-slate-400 text-sm mb-5 leading-relaxed">${escapeHtml(t.desc)}</p>
+                        <div class="space-y-2.5 text-sm text-slate-300 border-t border-slate-800 pt-4">
+                            <div class="flex justify-between gap-2"><span class="text-slate-400">তারিখ ও সময়:</span> <span class="font-semibold text-white text-right">${escapeHtml(t.date)}</span></div>
+                            <div class="flex justify-between gap-2"><span class="text-slate-400">এন্ট্রি ফি:</span> <span class="font-semibold text-neonCyan text-right">${escapeHtml(t.fee)}</span></div>
+                            <div class="flex justify-between gap-2"><span class="text-slate-400">প্রাইজ / টাইটেল:</span> <span class="font-semibold text-neonPink text-right">${escapeHtml(t.prize)}</span></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Dashed empty-state / + Add Tournament slot
+            html += `
+                <button onclick="openTournamentModal()" class="manage-control cyber-card rounded-3xl p-6 border-2 border-dashed border-neonPink/40 hover:border-neonPink hover:bg-neonPink/5 flex flex-col items-center justify-center gap-3 min-h-[260px] group transition-all">
+                    <div class="w-16 h-16 rounded-full bg-neonPink/15 border border-neonPink/50 flex items-center justify-center text-neonPink text-3xl group-hover:scale-110 group-hover:rotate-90 transition-all duration-300">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-orbitron font-bold text-lg text-white">Add Tournament</div>
+                        <div class="text-xs text-slate-400 mt-1">নতুন টুর্নামেন্ট যুক্ত করো</div>
+                    </div>
+                </button>
+            `;
+
+            grid.innerHTML = html;
+            updateCounters();
+        }
+
+        let isVisitorMode = true;
+
+        function applyVisitorMode() {
+            document.body.classList.toggle('visitor-mode', isVisitorMode);
+            document.querySelectorAll('.visitor-toggle-label').forEach(el => {
+                el.textContent = isVisitorMode ? 'Admin Login' : 'Lock';
+            });
+            mergeRoster(); renderEvents(); renderTournaments();
+        }
+
+        function toggleVisitorMode() {
+            if (!auth) { toast('সংযোগ পাওয়া যায়নি। পেজটি আবার খুলুন।'); return; }
+            if (!isVisitorMode) { auth.signOut(); return; }
+            document.getElementById('lock-modal').classList.replace('hidden', 'flex');
+        }
+        function closeLock() { document.getElementById('lock-modal').classList.replace('flex', 'hidden'); }
+
+        async function seedOnce() {
+            const mark = db.doc('config/seeded');
+            if ((await mark.get()).exists) return;
+            let n = Date.now();
+            for (const ev of defaultEvents) await db.doc('events/' + ev.id).set({ title: ev.title, date: ev.date, desc: ev.desc, created: n-- });
+            await mark.set({ done: true });
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const input = document.getElementById('lock-input');
+            try {
+                await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+                await auth.signInWithEmailAndPassword(ADMIN_EMAIL, input.value);
+            } catch (e) {
+                toast(e.code === 'auth/network-request-failed' ? 'ইন্টারনেট সংযোগ নেই' : e.code === 'auth/too-many-requests' ? 'অনেকবার ভুল হয়েছে, পরে চেষ্টা করুন' : 'লগইন হয়নি। পাসওয়ার্ড দেখুন।');
+                return;
+            }
+            input.value = ''; closeLock();
+            try { await seedOnce(); } catch (e) { toast('Firestore Rules বসানো হয়েছে কি না দেখুন।'); }
+        }
+
+        async function resetPassword() {
+            try { await auth.sendPasswordResetEmail(ADMIN_EMAIL); toast('Admin Gmail-এ রিসেট লিংক পাঠানো হয়েছে'); closeLock(); }
+            catch (e) { toast('লিংক পাঠানো যায়নি। পরে চেষ্টা করুন।'); }
+        }
+
+        let pendingDelete = '';
+        function confirmDelete(key) {
+            if (isVisitorMode) return false;
+            if (pendingDelete === key) { pendingDelete = ''; return true; }
+            pendingDelete = key; toast('মুছতে চাইলে আবার একই বাটনে চাপুন');
+            setTimeout(() => { if (pendingDelete === key) pendingDelete = ''; }, 4000);
+            return false;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Modal Controls
+        function handlePhotoPreview(event) {
+            const file = event.target.files[0];
+            const previewBox = document.getElementById('photo-preview-box');
+            if (!file) {
+                uploadedPhotoDataUrl = '';
+                previewBox.innerHTML = '<i class="fa-solid fa-camera text-lg"></i><span class="text-[8px] font-bold uppercase">Photo</span>';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                const k = Math.min(1, 240 / Math.max(img.width, img.height));
+                const c = document.createElement('canvas');
+                c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+                c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                uploadedPhotoDataUrl = c.toDataURL('image/jpeg', 0.75);
+                previewBox.innerHTML = `<img src="${uploadedPhotoDataUrl}" alt="Preview" class="w-full h-full object-cover">`;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openMemberModal(defaultRole = 'member') {
+            if (isVisitorMode) return;
+            document.getElementById('input-role').value = defaultRole;
+            const modal = document.getElementById('member-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMemberModal() {
+            const modal = document.getElementById('member-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleAddMember(event) {
+            event.preventDefault();
+            const role = document.getElementById('input-role').value;
+            const uid = document.getElementById('input-uid').value.trim();
+            const name = document.getElementById('input-name').value.trim();
+            const designation = document.getElementById('input-designation').value.trim();
+            const department = document.getElementById('input-department').value.trim();
+            const dob = document.getElementById('input-dob').value.trim();
+            const bloodGroup = document.getElementById('input-blood').value;
+            const location = document.getElementById('input-location').value.trim();
+            const holderSig = document.getElementById('input-holder-sig').value.trim() || name;
+            const authSig = document.getElementById('input-auth-sig').value.trim() || 'TBH Admin';
+
+            if (isVisitorMode) return;
+            const form = event.target;
+            const id = 'm' + Date.now();
+            if (!await write(async () => {
+                await db.doc('private/' + id).set({ dob, bloodGroup, location });
+                await db.doc('members/' + id).set({ role, uid, name, designation, department, holderSig, authSig, photo: uploadedPhotoDataUrl || '', created: Date.now() });
+            })) return;
+
+            setActiveTab(role);
+            form.reset();
+            uploadedPhotoDataUrl = '';
+            document.getElementById('photo-preview-box').innerHTML = '<i class="fa-solid fa-camera text-lg"></i><span class="text-[8px] font-bold uppercase">Photo</span>';
+            closeMemberModal();
+            document.getElementById('directory').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function deleteMember(id) {
+            if (!confirmDelete(id)) return;
+            write(async () => { await db.doc('members/' + id).delete(); await db.doc('private/' + id).delete(); });
+        }
+
+        function openEventModal() {
+            if (isVisitorMode) return;
+            const modal = document.getElementById('event-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEventModal() {
+            const modal = document.getElementById('event-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleAddEvent(event) {
+            event.preventDefault();
+            const title = document.getElementById('event-title').value.trim();
+            const date = document.getElementById('event-date').value.trim();
+            const desc = document.getElementById('event-desc').value.trim();
+
+            if (isVisitorMode) return;
+            const form = event.target;
+            if (!await write(() => db.doc('events/x' + Date.now()).set({ title, date, desc, created: Date.now() }))) return;
+            form.reset();
+            closeEventModal();
+        }
+
+        function deleteEvent(id) {
+            if (!confirmDelete(id)) return;
+            write(() => db.doc('events/' + id).delete());
+        }
+
+        function openTournamentModal() {
+            if (isVisitorMode) return;
+            const modal = document.getElementById('tournament-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTournamentModal() {
+            const modal = document.getElementById('tournament-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleAddTournament(event) {
+            event.preventDefault();
+            const title = document.getElementById('tourney-title').value.trim();
+            const status = document.getElementById('tourney-status').value;
+            const desc = document.getElementById('tourney-desc').value.trim();
+            const date = document.getElementById('tourney-date').value.trim();
+            const fee = document.getElementById('tourney-fee').value.trim();
+            const prize = document.getElementById('tourney-prize').value.trim();
+
+            if (isVisitorMode) return;
+            const form = event.target;
+            if (!await write(() => db.doc('tournaments/x' + Date.now()).set({ title, status, desc, date, fee, prize, created: Date.now() }))) return;
+            form.reset();
+            closeTournamentModal();
+        }
+
+        function deleteTournament(id) {
+            if (!confirmDelete(id)) return;
+            write(() => db.doc('tournaments/' + id).delete());
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Close modals on backdrop click
+        document.getElementById('member-modal').addEventListener('click', e => {
+            if (e.target === e.currentTarget) closeMemberModal();
+        });
+        document.getElementById('event-modal').addEventListener('click', e => {
+            if (e.target === e.currentTarget) closeEventModal();
+        });
+        document.getElementById('tournament-modal').addEventListener('click', e => {
+            if (e.target === e.currentTarget) closeTournamentModal();
+        });
+
+        // Initialize App
+        applyVisitorMode();
+        initData();
+    </script>
+</body>
+</html>
